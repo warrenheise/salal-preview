@@ -36,16 +36,16 @@
 <div id="frame"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
 <div id="loading"><div id="note">Loading</div><div id="bar"><div id="fill"></div></div></div>
 <div id="lab"><div><button data-m="LabAnimals">Animals</button><button data-m="LabItems">Items</button><button data-m="LabLight">Light</button></div><button id="labtab">Test</button></div>
-<div id="version">2026-11-28 12:01 d517ffb</div>
+<div id="version">2026-12-01 00:58 5042b27</div>
 <button id="again" aria-label="Refresh">&#8635;</button>
-<script src="Build/WebGL_moebius.loader.js?v=20261128120159-d517ffb"></script>
+<script src="Build/WebGL_placeables_v2.loader.js?v=20261201005829-5042b27"></script>
 <script>
   var canvas = document.getElementById("unity-canvas"), note = document.getElementById("note");
   var config = {
     arguments: [],
-    dataUrl: "Build/WebGL_moebius.data.unityweb?v=20261128120159-d517ffb",
-    frameworkUrl: "Build/WebGL_moebius.framework.js.unityweb?v=20261128120159-d517ffb",
-    codeUrl: "Build/WebGL_moebius.wasm.unityweb?v=20261128120159-d517ffb",
+    dataUrl: "Build/WebGL_placeables_v2.data.unityweb?v=20261201005829-5042b27",
+    frameworkUrl: "Build/WebGL_placeables_v2.framework.js.unityweb?v=20261201005829-5042b27",
+    codeUrl: "Build/WebGL_placeables_v2.wasm.unityweb?v=20261201005829-5042b27",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "DefaultCompany",
     productName: "SALAL",
@@ -71,7 +71,7 @@
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
   // Refresh: the home-screen app has no refresh button, so it gets one here, a three-finger tap does the same, and every start
   // looks for a newer build by itself (version.txt is never cached).
-  var build = "20261128120159-d517ffb", again = document.getElementById("again");
+  var build = "20261201005829-5042b27", again = document.getElementById("again");
   function refresh() {
     again.disabled = true; again.style.opacity = 1; again.textContent = "\u2026";
     fetch(location.href, { cache: "reload" }).catch(function () {}).then(function () { location.reload(); });
