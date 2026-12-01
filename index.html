@@ -21,31 +21,19 @@
   #bar { width: 180px; height: 6px; margin: 10px auto; border-radius: 3px; background: #ffffff33; overflow: hidden; }
   #fill { width: 0; height: 100%; background: #e8efe2; }
   #note { padding: 0 24px; white-space: pre-wrap; }
-  /* home-screen app only: Safari has its own refresh */
-  #again { display: none; position: fixed; right: 14px; bottom: calc(22px + env(safe-area-inset-bottom)); width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #16301f66; color: #e8efe2; font-size: 24px; line-height: 44px; opacity: .65; }
-  #version { position: fixed; left: 8px; bottom: calc(4px + env(safe-area-inset-bottom)); font-size: 10px; opacity: .55; pointer-events: none; }
-  /* test tab: closed it is one small pill on the bottom edge, clear of the footer and the menus; it opens upward and closes itself */
-  #lab { display: none; position: fixed; right: 66px; bottom: calc(6px + env(safe-area-inset-bottom)); flex-direction: column; gap: 6px; align-items: flex-end; }
-  #lab > div { display: none; flex-direction: column; gap: 6px; }
-  #lab.open > div { display: flex; }
-  #lab #labtab { padding: 4px 10px; font-size: 11px; opacity: .7; }
-  #lab button { border: 0; border-radius: 16px; padding: 8px 12px; background: #16301faa; color: #e8efe2; font: 13px system-ui, sans-serif; }
 </style>
 </head>
 <body>
 <div id="frame"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
 <div id="loading"><div id="note">Loading</div><div id="bar"><div id="fill"></div></div></div>
-<div id="lab"><div><button data-m="LabAnimals">Animals</button><button data-m="LabItems">Items</button><button data-m="LabLight">Light</button></div><button id="labtab">Test</button></div>
-<div id="version">2026-12-01 08:13 c8a9f3d</div>
-<button id="again" aria-label="Refresh">&#8635;</button>
-<script src="Build/WebGL_placeables_v2.loader.js?v=20261201081306-c8a9f3d"></script>
+<script src="Build/WebGL_placeables_v2.loader.js?v=20261201123654-1e2083c"></script>
 <script>
   var canvas = document.getElementById("unity-canvas"), note = document.getElementById("note");
   var config = {
     arguments: [],
-    dataUrl: "Build/WebGL_placeables_v2.data.unityweb?v=20261201081306-c8a9f3d",
-    frameworkUrl: "Build/WebGL_placeables_v2.framework.js.unityweb?v=20261201081306-c8a9f3d",
-    codeUrl: "Build/WebGL_placeables_v2.wasm.unityweb?v=20261201081306-c8a9f3d",
+    dataUrl: "Build/WebGL_placeables_v2.data.unityweb?v=20261201123654-1e2083c",
+    frameworkUrl: "Build/WebGL_placeables_v2.framework.js.unityweb?v=20261201123654-1e2083c",
+    codeUrl: "Build/WebGL_placeables_v2.wasm.unityweb?v=20261201123654-1e2083c",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "DefaultCompany",
     productName: "SALAL",
@@ -58,26 +46,17 @@
     .then(function (game) {
       window.salalGame = game; // for the UI screenshot checks (UiShot)
       document.getElementById("loading").style.display = "none";
-      if (location.search.indexOf("game") >= 0) return; // the real game, without the test buttons
-      var lab = document.getElementById("lab"); lab.style.display = "flex";
-      var closing;
-      lab.onclick = function (e) {
-        var m = e.target.getAttribute("data-m");
-        if (m) game.SendMessage("GameManager", m); else lab.classList.toggle("open");
-        clearTimeout(closing); closing = setTimeout(function () { lab.classList.remove("open"); }, 6000);
-      };
     })
     .catch(function (e) { note.textContent = "Could not start: " + e; });
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
-  // Refresh: the home-screen app has no refresh button, so it gets one here, a three-finger tap does the same, and every start
-  // looks for a newer build by itself (version.txt is never cached).
-  var build = "20261201081306-c8a9f3d", again = document.getElementById("again");
+  // Refresh: the version, the Test buttons and the refresh button live in the game's debug menu now (DEV, beside Settings;
+  // owner 2026-12-01). A three-finger tap still refreshes, and every start looks for a newer build by itself (version.txt is never cached).
+  var build = "20261201123654-1e2083c";
+  window.salalBuildLabel = "2026-12-01 12:36 1e2083c"; // the debug menu's Build tab reads it (Plugins/WebGL/SalalPage.jslib)
   function refresh() {
-    again.disabled = true; again.style.opacity = 1; again.textContent = "\u2026";
     fetch(location.href, { cache: "reload" }).catch(function () {}).then(function () { location.reload(); });
   }
-  if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) again.style.display = "block";
-  again.onclick = refresh;
+  window.salalRefresh = refresh;
   var three = 0;
   document.addEventListener("touchstart", function (e) { if (e.touches.length === 3) three = Date.now(); else if (e.touches.length > 3) three = 0; }, { passive: true, capture: true });
   document.addEventListener("touchend", function (e) { if (three && e.touches.length === 0) { var quick = Date.now() - three < 600; three = 0; if (quick) refresh(); } }, { passive: true, capture: true });
