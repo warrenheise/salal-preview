@@ -26,14 +26,14 @@
 <body>
 <div id="frame"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
 <div id="loading"><div id="note">Loading</div><div id="bar"><div id="fill"></div></div></div>
-<script src="Build/WebGL_placeables_v2.loader.js?v=20261209013642-11e9c89"></script>
+<script src="Build/WebGL_placeables_v2.loader.js?v=20261209015725-55cbd26"></script>
 <script>
   var canvas = document.getElementById("unity-canvas"), note = document.getElementById("note");
   var config = {
     arguments: [],
-    dataUrl: "Build/WebGL_placeables_v2.data.unityweb?v=20261209013642-11e9c89",
-    frameworkUrl: "Build/WebGL_placeables_v2.framework.js.unityweb?v=20261209013642-11e9c89",
-    codeUrl: "Build/WebGL_placeables_v2.wasm.unityweb?v=20261209013642-11e9c89",
+    dataUrl: "Build/WebGL_placeables_v2.data.unityweb?v=20261209015725-55cbd26",
+    frameworkUrl: "Build/WebGL_placeables_v2.framework.js.unityweb?v=20261209015725-55cbd26",
+    codeUrl: "Build/WebGL_placeables_v2.wasm.unityweb?v=20261209015725-55cbd26",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "DefaultCompany",
     productName: "SALAL",
@@ -51,8 +51,8 @@
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
   // Refresh: the version, the Test buttons and the refresh button live in the game's debug menu now (DEV, beside Settings;
   // owner 2026-12-01). A three-finger tap still refreshes, and every start looks for a newer build by itself (version.txt is never cached).
-  var build = "20261209013642-11e9c89";
-  window.salalBuildLabel = "2026-12-09 01:36 11e9c89"; // the debug menu's Build tab reads it (Plugins/WebGL/SalalPage.jslib)
+  var build = "20261209015725-55cbd26";
+  window.salalBuildLabel = "2026-12-09 01:57 55cbd26"; // the debug menu's Build tab reads it (Plugins/WebGL/SalalPage.jslib)
   function refresh() {
     fetch(location.href, { cache: "reload" }).catch(function () {}).then(function () { location.reload(); });
   }
